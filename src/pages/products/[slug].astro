@@ -16,6 +16,8 @@ const { Content } = await render(product);
 const d = product.data;
 const base = import.meta.env.BASE_URL;
 const latest = (await getReleases(d.repo))[0];
+const shownVersion = latest?.tag.replace(/^v/, '') ?? d.version;
+const shownUpdated = latest?.date ?? d.updated;
 ---
 
 <SiteLayout title={`${d.title} — JusDots`} description={d.description}>
@@ -40,11 +42,11 @@ const latest = (await getReleases(d.repo))[0];
         <div class="min-w-0">
           <h2 class="spec-label mb-3">Specs</h2>
           <SpecGrid
-            version={d.version}
+            version={shownVersion}
             platforms={d.platforms}
             size={d.size}
             license={d.license}
-            updated={d.updated}
+            updated={shownUpdated}
             changelogHref={`${base}products/${product.id}/changelog/`}
           />
           <a href={`${base}products/${product.id}/changelog/`} class="spec-label mt-4 inline-block hover:text-black">Changelog →</a>
@@ -81,7 +83,7 @@ const latest = (await getReleases(d.repo))[0];
     </div>
   </article>
   <PillDownload
-    version={d.version}
+    version={shownVersion}
     platforms={d.platforms}
     repo={d.repo}
     latest={latest && { tag: latest.tag, apkUrl: latest.apkUrl }}

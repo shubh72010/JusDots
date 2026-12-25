@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+dist/
+node_modules/
+.astro/
+# local design-language reference docs, not site source
+docs/

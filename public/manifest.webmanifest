@@ -8,8 +8,18 @@
   "background_color": "#f5f4f2",
   "theme_color": "#141414",
   "icons": [
-    { "src": "icons/jusdots.png", "sizes": "400x400", "type": "image/png", "purpose": "any" },
-    { "src": "icons/jusdots.png", "sizes": "400x400", "type": "image/png", "purpose": "maskable" },
+    {
+      "src": "icons/jusdots.png",
+      "sizes": "400x400",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/jusdots.png",
+      "sizes": "400x400",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
   ]
 }

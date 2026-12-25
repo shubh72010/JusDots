@@ -13,7 +13,12 @@ featured: true
 order: 3
 kind: "app"
 icon: "/icons/jusnotes.png"
-screenshots: ["/screenshots/jusnotes/shot-1.png", "/screenshots/jusnotes/shot-2.png", "/screenshots/jusnotes/shot-3.png"]
+screenshots:
+  [
+    "/screenshots/jusnotes/shot-1.png",
+    "/screenshots/jusnotes/shot-2.png",
+    "/screenshots/jusnotes/shot-3.png",
+  ]
 ---
 
 ## Overview

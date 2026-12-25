@@ -13,7 +13,13 @@ featured: true
 order: 1
 kind: "app"
 icon: "/icons/jusplayer.png"
-screenshots: ["/screenshots/jusplayer/new-1.jpg", "/screenshots/jusplayer/new-2.jpg", "/screenshots/jusplayer/new-3.jpg", "/screenshots/jusplayer/new-4.jpg"]
+screenshots:
+  [
+    "/screenshots/jusplayer/new-1.jpg",
+    "/screenshots/jusplayer/new-2.jpg",
+    "/screenshots/jusplayer/new-3.jpg",
+    "/screenshots/jusplayer/new-4.jpg",
+  ]
 ---
 
 ## Overview

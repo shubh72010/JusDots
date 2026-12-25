@@ -1,34 +1,52 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @font-face {
-  font-family: 'Geist Sans';
-  src: url('../assets/fonts/geist-sans-latest-latin-400-normal.woff2') format('woff2');
-  font-weight: 400; font-style: normal; font-display: swap;
+  font-family: "Geist Sans";
+  src: url("../assets/fonts/geist-sans-latest-latin-400-normal.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 @font-face {
-  font-family: 'Geist Sans';
-  src: url('../assets/fonts/geist-sans-latest-latin-500-normal.woff2') format('woff2');
-  font-weight: 500; font-style: normal; font-display: swap;
+  font-family: "Geist Sans";
+  src: url("../assets/fonts/geist-sans-latest-latin-500-normal.woff2")
+    format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }
 @font-face {
-  font-family: 'Geist Sans';
-  src: url('../assets/fonts/geist-sans-latest-latin-700-normal.woff2') format('woff2');
-  font-weight: 700; font-style: normal; font-display: swap;
+  font-family: "Geist Sans";
+  src: url("../assets/fonts/geist-sans-latest-latin-700-normal.woff2")
+    format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 @font-face {
-  font-family: 'Geist Sans';
-  src: url('../assets/fonts/geist-sans--latest-latin-800-normal.woff2') format('woff2');
-  font-weight: 800; font-style: normal; font-display: swap;
+  font-family: "Geist Sans";
+  src: url("../assets/fonts/geist-sans--latest-latin-800-normal.woff2")
+    format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
 }
 @font-face {
-  font-family: 'Geist Sans';
-  src: url('../assets/fonts/geist-sans--latest-latin-900-normal.woff2') format('woff2');
-  font-weight: 900; font-style: normal; font-display: swap;
+  font-family: "Geist Sans";
+  src: url("../assets/fonts/geist-sans--latest-latin-900-normal.woff2")
+    format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
 }
 @font-face {
-  font-family: 'Geist Mono';
-  src: url('../assets/fonts/geist-mono-latest-latin-400-normal.woff2') format('woff2');
-  font-weight: 400; font-style: normal; font-display: swap;
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/geist-mono-latest-latin-400-normal.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 @theme {
@@ -40,9 +58,9 @@
   --color-accent: #f96749;
   --color-accent-ink: #d9432c;
   --color-yolk: #ebbc6d;
-  --font-sans: 'Geist Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, monospace;
-  --font-serifit: Georgia, 'Times New Roman', serif;
+  --font-sans: "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-serifit: Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -67,9 +85,14 @@ html {
   font-weight: 600;
   color: #fff;
 }
-.skip:focus-visible { transform: none; }
+.skip:focus-visible {
+  transform: none;
+}
 
-::selection { background: var(--color-accent); color: #fff; }
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
 
 .display {
   letter-spacing: -0.045em;
@@ -101,11 +124,16 @@ html {
   color: var(--color-muted);
 }
 
-.hairline { border-color: var(--color-line); }
+.hairline {
+  border-color: var(--color-line);
+}
 
 /* dot-matrix motif (activity grids in pins) */
 .dotgrid {
-  background-image: radial-gradient(rgba(20, 20, 20, 0.22) 1.6px, transparent 1.7px);
+  background-image: radial-gradient(
+    rgba(20, 20, 20, 0.22) 1.6px,
+    transparent 1.7px
+  );
   background-size: 14px 14px;
 }
 
@@ -113,36 +141,116 @@ html {
 .phone {
   border-radius: 2.4rem;
   border: 1px solid #000;
-  box-shadow: 0 0 0 7px #0c0c0e, 0 24px 60px rgba(20, 20, 20, 0.28);
+  box-shadow:
+    0 0 0 7px #0c0c0e,
+    0 24px 60px rgba(20, 20, 20, 0.28);
   overflow: hidden;
   background: #000;
 }
 
-.chunky { border-radius: 1.5rem; }
+.chunky {
+  border-radius: 1.5rem;
+}
 
-.rich h2 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; color: var(--color-ink); margin: 0 0 0.75rem; }
-.rich ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
-.rich li { color: var(--color-muted); padding-left: 1.1rem; position: relative; }
-.rich li::before { content: '●'; position: absolute; left: 0; font-size: 0.55rem; top: 0.42rem; color: var(--color-accent); }
-.rich p { color: var(--color-muted); }
-.rich { overflow-wrap: anywhere; } /* commit hashes and URLs in release notes must not widen the page */
-.rich h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; color: var(--color-ink); margin: 1.1rem 0 0.4rem; }
-.rich a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.rich code { font-family: var(--font-mono); font-size: 0.85em; background: rgba(20, 20, 20, 0.06); padding: 0.1em 0.32em; border-radius: 0.3rem; }
-.rich pre { overflow-x: auto; background: rgba(20, 20, 20, 0.06); padding: 0.8rem 1rem; border-radius: 0.6rem; }
-.rich hr { border: 0; border-top: 1px solid var(--color-line); margin: 1.2rem 0; }
-.rich img { max-width: 100%; height: auto; }
-.rich table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0.6rem 0; }
-.rich th, .rich td { border: 1px solid var(--color-line); padding: 0.35rem 0.5rem; text-align: left; }
+.rich h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin: 0 0 0.75rem;
+}
+.rich ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.rich li {
+  color: var(--color-muted);
+  padding-left: 1.1rem;
+  position: relative;
+}
+.rich li::before {
+  content: "●";
+  position: absolute;
+  left: 0;
+  font-size: 0.55rem;
+  top: 0.42rem;
+  color: var(--color-accent);
+}
+.rich p {
+  color: var(--color-muted);
+}
+.rich {
+  overflow-wrap: anywhere;
+} /* commit hashes and URLs in release notes must not widen the page */
+.rich h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  margin: 1.1rem 0 0.4rem;
+}
+.rich a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.rich code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: rgba(20, 20, 20, 0.06);
+  padding: 0.1em 0.32em;
+  border-radius: 0.3rem;
+}
+.rich pre {
+  overflow-x: auto;
+  background: rgba(20, 20, 20, 0.06);
+  padding: 0.8rem 1rem;
+  border-radius: 0.6rem;
+}
+.rich hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin: 1.2rem 0;
+}
+.rich img {
+  max-width: 100%;
+  height: auto;
+}
+.rich table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 0.6rem 0;
+}
+.rich th,
+.rich td {
+  border: 1px solid var(--color-line);
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+}
 
-.row-glow { transition: background 0.2s ease; }
-.row-glow:hover { background: rgba(20, 20, 20, 0.035); }
-.row-glow:hover .row-arrow { transform: translateX(6px); color: var(--color-accent); }
-.row-arrow { transition: transform 0.2s ease, color 0.2s ease; }
+.row-glow {
+  transition: background 0.2s ease;
+}
+.row-glow:hover {
+  background: rgba(20, 20, 20, 0.035);
+}
+.row-glow:hover .row-arrow {
+  transform: translateX(6px);
+  color: var(--color-accent);
+}
+.row-arrow {
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
 
 /* paper grain over everything, under the nav */
 body::after {
-  content: '';
+  content: "";
   position: fixed;
   inset: 0;
   z-index: 40;
@@ -164,30 +272,59 @@ body::after {
 }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .progress { animation-timeline: scroll(root block); }
+    .progress {
+      animation-timeline: scroll(root block);
+    }
   }
 }
-@keyframes progress { to { transform: scaleX(1); } }
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
 
 /* hero entrance: transform only, so nothing delays first paint */
-.rise { animation: rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--d, 0ms); }
-@keyframes rise { from { transform: translateY(26px); } }
+.rise {
+  animation: rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rise {
+  from {
+    transform: translateY(26px);
+  }
+}
 
 /* marquee band: two identical halves, -50% loops seamlessly */
-.marquee { overflow: hidden; }
-.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee {
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
 @media (hover: hover) {
-  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
 }
 
 /* shared icon morph between product index and product page */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 /* scroll-driven reveal; without animation-timeline support the 0s animation just lands on the end state */
-.reveal { animation: reveal linear both; }
+.reveal {
+  animation: reveal linear both;
+}
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .reveal {
@@ -197,12 +334,24 @@ body::after {
   }
 }
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
-  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
-

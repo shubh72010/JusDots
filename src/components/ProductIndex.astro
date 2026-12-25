@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { stars } from '../data/meta';
+import { getLatestVersion } from '../data/releases';
 
 interface Props {
   products: CollectionEntry<'products'>[];
@@ -8,6 +9,13 @@ interface Props {
 
 const { products } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const latestById: Record<string, string> = {};
+await Promise.all(
+  products.map(async (p) => {
+    const latest = await getLatestVersion(p.data.repo);
+    if (latest) latestById[p.id] = latest.version;
+  }),
+);
 ---
 
 <ul class="border-t hairline">
@@ -35,7 +43,7 @@ const base = import.meta.env.BASE_URL;
         <span class="hidden shrink-0 items-center gap-4 sm:flex">
           <span class="rounded-full border border-black/10 px-2.5 py-1 font-mono text-[11px] uppercase text-neutral-600">{p.data.kind}</span>
           <span class="spec-label">★ {stars[p.id] ?? '–'}</span>
-          <span class="spec-label">v{p.data.version}</span>
+          <span class="spec-label">v{latestById[p.id] ?? p.data.version}</span>
           <span aria-hidden="true" class="row-arrow text-neutral-400">→</span>
         </span>
       </a>
