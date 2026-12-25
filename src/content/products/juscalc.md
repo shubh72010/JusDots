@@ -2,11 +2,7 @@
 title: "JusCalc"
 tagline: "A calculator with no buttons. Every input is a drag."
 description: "JusCalc replaces tiny buttons with drag strips: numbers live on two rotary dials — flick and release. Results speak in words (55 THOUSAND), history survives restarts, and zero network permission means nothing leaves your phone."
-version: "1.0.1"
-updated: 2026-09-23
 platforms: ["Android"]
-size: "~8 MB"
-license: "GPL-3.0"
 repo: "https://github.com/shubh72010/JusCalc"
 status: "stable"
 featured: false

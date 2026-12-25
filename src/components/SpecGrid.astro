@@ -1,21 +1,22 @@
 ---
 interface Props {
-  version: string;
+  version?: string;
   platforms: string[];
-  size: string;
-  license: string;
-  updated: Date;
+  size?: string;
+  license?: string;
+  updated?: Date;
   changelogHref?: string;
 }
 
 const { version, platforms, size, license, updated, changelogHref } = Astro.props;
+// fetched fields may be absent when the GitHub API is unreachable at build time — hide those tiles
 const tiles = [
   { k: 'Version', v: version, href: changelogHref },
   { k: 'License', v: license },
   { k: 'Platforms', v: platforms.join(' · ') },
   { k: 'Size', v: size },
-  { k: 'Updated', v: updated.toISOString().slice(0, 10) },
-];
+  { k: 'Updated', v: updated?.toISOString().slice(0, 10) },
+].filter((t) => t.v !== undefined);
 ---
 
 <dl class="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">

@@ -2,11 +2,7 @@
 title: "JusBrowse"
 tagline: "Firefox Android + a small JusDots patchset. Zero telemetry."
 description: "JusBrowse tracks Mozilla upstream as a disposable source tree plus a 15-patch series: web-card shell, 6 color palettes, bundled wallpapers, toolbar your way — with Glean and metrics hard-disabled."
-version: "0.0.3A-3"
-updated: 2026-09-18
 platforms: ["Android"]
-size: "APK via Releases"
-license: "MPL-2.0"
 repo: "https://github.com/shubh72010/JusBrowse-Mulberry"
 status: "beta"
 featured: true

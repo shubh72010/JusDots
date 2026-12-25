@@ -2,11 +2,7 @@
 title: "JusNotes"
 tagline: "Private notes — spatial maps, markdown, and one floating pill."
 description: "JusNotes is a modern, privacy-focused notes app: spatial canvases instead of folders, a block markdown renderer, checklists, biometric-locked secrets, and on-device AI assist. Local-first, always."
-version: "0.3.7"
-updated: 2026-09-06
 platforms: ["Android"]
-size: "~2.7 MB release"
-license: "GPL-3.0"
 repo: "https://github.com/shubh72010/JusNotes"
 status: "beta"
 featured: true

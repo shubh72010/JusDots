@@ -2,7 +2,7 @@
 import type { Release } from '../data/releases';
 
 interface Props {
-  version: string;
+  version?: string;
   platforms: string[];
   repo?: string;
   /** newest GitHub release: shown version and direct APK download */
@@ -14,7 +14,7 @@ interface Props {
 const { version, platforms, repo, latest, changelogHref } = Astro.props;
 const primary = platforms[0] ?? 'Android';
 const multi = platforms.length > 1;
-const shown = latest?.tag ?? `v${version}`;
+const shown = latest?.tag ?? (version ? `v${version}` : 'unreleased');
 // direct APK asset (same URL GitHub's release page uses, so downloads still count); falls back to the releases page
 const download = latest?.apkUrl ?? repo;
 ---

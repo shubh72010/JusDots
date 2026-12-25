@@ -3,13 +3,25 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import ProductIndex from '../components/ProductIndex.astro';
 import Ticker from '../components/Ticker.astro';
 import { getCollection } from 'astro:content';
-import { totalStars } from '../data/meta';
+import { getLatestVersion, getRepoInfo } from '../data/releases';
 
 const base = import.meta.env.BASE_URL;
 const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
 
+const infos = await Promise.all(products.map((p) => getRepoInfo(p.data.repo)));
+const totalStars = infos.reduce((sum, i) => sum + (i?.stars ?? 0), 0);
+
 // release-activity strip: 12 weeks back from newest release, dot lit on release weeks
-const dates = products.map((p) => +p.data.updated).sort((a, b) => b - a);
+const dates = (
+  await Promise.all(
+    products.map(async (p) => {
+      const latest = await getLatestVersion(p.data.repo);
+      return +(latest?.date ?? p.data.updated ?? 0);
+    }),
+  )
+)
+  .filter((d) => d > 0)
+  .sort((a, b) => b - a);
 const newest = dates[0] ?? Date.now();
 const WEEK = 7 * 864e5;
 const weeks = Array.from({ length: 12 }, (_, i) => {

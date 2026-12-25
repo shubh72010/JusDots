@@ -2,11 +2,7 @@
 title: "JusPlayer"
 tagline: "Private, high-performance YouTube Music client for Android."
 description: "JusPlayer is a fully custom-built music player — ad-free playback, background listening, EBU R128 normalization, crossfade, and live lyrics. A fork of ArchiveTune, rebuilt the JusDots way."
-version: "15.0.0"
-updated: 2026-10-13
 platforms: ["Android"]
-size: "APK via Releases"
-license: "GPL-3.0"
 repo: "https://github.com/shubh72010/Greeny-Goblins"
 status: "stable"
 featured: true

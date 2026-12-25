@@ -1,19 +1,35 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getCollection } from 'astro:content';
+import { getLatestVersion } from '../data/releases';
 
 const base = import.meta.env.BASE_URL;
-const products = (await getCollection('products')).sort((a, b) => +b.data.updated - +a.data.updated);
+const raw = await getCollection('products');
+const products = await Promise.all(
+  raw.map(async (p) => {
+    const latest = await getLatestVersion(p.data.repo);
+    const version = latest?.version ?? p.data.version;
+    const date = latest?.date ?? p.data.updated;
+    return {
+      p,
+      date,
+      label: version
+        ? `v${version}${date ? ` · ${date.toISOString().slice(0, 10)}` : ''} →`
+        : '',
+    };
+  }),
+);
+products.sort((a, b) => +(b.date ?? 0) - +(a.date ?? 0));
 ---
 
 <SiteLayout title="Changelog — JusDots" description="Latest releases across JusDots products.">
   <section class="mx-auto max-w-6xl px-6 pt-32 pb-24">
     <h1 class="display text-5xl md:text-7xl">Changelog</h1>
     <ul class="mt-8 border-t hairline">
-      {products.map((p) => (
+      {products.map(({ p, label }) => (
         <li class="flex items-baseline justify-between gap-6 border-b hairline py-4">
           <a href={`${base}products/${p.id}/changelog/`} class="font-semibold hover:underline">{p.data.title}</a>
-          <a href={`${base}products/${p.id}/changelog/`} class="spec-label hover:text-black">v{p.data.version} · {p.data.updated.toISOString().slice(0, 10)} →</a>
+          <a href={`${base}products/${p.id}/changelog/`} class="spec-label hover:text-black">{label}</a>
         </li>
       ))}
     </ul>
